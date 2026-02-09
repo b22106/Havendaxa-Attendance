@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
+
+<LinearLayout
+    android:id="@+id/mainlll"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp"
+    android:orientation="vertical">
+
+    <!-- Header Image -->
+    <ImageView
+        android:layout_marginTop="20dp"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_gravity="center_horizontal"
+        android:src="@drawable/schedule_call" />
+    <!-- Title -->
+
+    <TextView
+        android:layout_marginTop="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Schedule A Meeting"
+        android:textSize="18sp"
+        android:fontFamily="@font/raleway_semibold"
+        android:textColor="@color/black"
+        android:gravity="center" />
+
+    <!-- Subtitle -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Please select your preferred date and time \nfor a meeting from our expert"
+        android:textSize="13sp"
+        android:fontFamily="@font/raleway_medium"
+        android:textColor="@color/light_blue"
+        android:gravity="center"
+        android:layout_marginTop="8dp" />
+    <TextView
+        android:layout_marginTop="16dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Date"
+        android:fontFamily="@font/raleway_semibold"
+        android:textSize="18dp"/>
+
+    <!-- Date Selection RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_dates"
+        android:layout_marginTop="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:overScrollMode="never" />
+
+    <!-- Shift Selection Buttons -->
+    <TextView
+        android:layout_marginTop="16dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Time"
+        android:fontFamily="@font/raleway_extrabold"
+        android:textSize="18dp"/>
+    <LinearLayout
+        android:id="@+id/main_slot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+       >
+    <LinearLayout
+        android:id="@+id/ll_shifts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="2"
+        android:layout_marginTop="16dp"
+        android:gravity="center">
+        <LinearLayout
+            android:id="@+id/morning"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:background="@drawable/bg_unselected"
+            >
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:fontFamily="@font/raleway_semibold"
+                android:text="Morning"/>
+
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/firstHalf"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:padding="12dp"
+            android:gravity="center_horizontal"
+            android:background="@drawable/bg_unselected"
+            >
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:fontFamily="@font/raleway_semibold"
+                android:text="First Half"/>
+
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/ll_shifts1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="2"
+        android:layout_marginTop="16dp"
+        android:gravity="center">
+        <LinearLayout
+            android:id="@+id/secondHalf"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:background="@drawable/bg_unselected"
+            >
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:fontFamily="@font/raleway_semibold"
+                android:text="Second Half"/>
+
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/evening"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:padding="12dp"
+            android:gravity="center_horizontal"
+            android:background="@drawable/bg_unselected"
+            >
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:fontFamily="@font/raleway_semibold"
+                android:text="Evening"/>
+
+        </LinearLayout>
+    </LinearLayout>
+    </LinearLayout>
+    <!-- Time Slot RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:visibility="gone"
+        android:id="@+id/rv_time_slots"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:overScrollMode="never" />
+
+    <!-- Continue Button -->
+    <Button
+        android:id="@+id/btn_continue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="26dp"
+        android:backgroundTint="@color/blue_btn"
+        android:text="Continue"
+        android:textColor="@android:color/white"
+        android:fontFamily="@font/raleway_semibold"
+        android:padding="12dp" />
+
+</LinearLayout>
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/animation"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="170sp"
+        app:lottie_rawRes="@raw/verified"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"/>
+    <TextView
+        android:layout_marginBottom="40sp"
+        android:visibility="gone"
+        android:id="@+id/tv_call"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Call has been scheduled"
+        android:textSize="20sp"
+        android:fontFamily="@font/raleway_extrabold"
+        android:textColor="@color/black"
+        android:gravity="center_horizontal"/>
+</LinearLayout>
